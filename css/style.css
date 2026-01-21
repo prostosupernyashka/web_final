@@ -1,0 +1,168 @@
+/* ===== БАЗОВЫЕ СТИЛИ И ПЕРЕМЕННЫЕ ===== */
+
+:root {
+    /* Новая мягкая цветовая палитра */
+    --primary: #D4A5E2;       /* Пастельный сиреневый */
+    --primary-light: #E8D4FF; /* Светлый лавандовый */
+    --primary-dark: #B58FC2;  /* Тёмный сиреневый */
+    --secondary: #A0D9B4;     /* Мятный */
+    --accent: #FFC8DD;        /* Пастельно-розовый */
+    --accent-light: #FFE4EC;  /* Светло-розовый */
+    --dark: #FFFFFF;          /* Чистый белый фон */
+    --darker: #F8F5F2;        /* Тёплый светлый серый */
+    --light: #5A5A5A;         /* Тёмно-серый для текста */
+    --gray: #A8A8A8;          /* Средний серый */
+    --light-gray: #E8E8E8;    /* Светло-серый для границ */
+    
+    /* Упрощённые эффекты */
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(232, 212, 255, 0.3);
+    
+    /* Лёгкие тени */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.08);
+    
+    /* Скругления */
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    
+    /* Плавные переходы */
+    --transition-fast: all 0.2s ease;
+    --transition: all 0.3s ease;
+    --transition-slow: all 0.4s ease;
+    
+    /* Отступы */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space: 1.25rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 4rem;
+    --space-3xl: 6rem;
+}
+
+/* Сброс и база */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--dark);
+    color: var(--light);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 300;
+}
+
+/* Типографика */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400; /* Более тонкое начертание */
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--light);
+}
+
+h1 { font-weight: 350; }
+h2 { font-weight: 350; }
+h3 { font-weight: 400; }
+
+/* Утилитарные классы */
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.highlight {
+    color: var(--primary);
+    font-weight: 400;
+}
+
+.container {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--space);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s var(--transition) forwards;
+}
+
+/* Фоновый узор */
+.background-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background-image: 
+        radial-gradient(circle at 15% 85%, rgba(212, 165, 226, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 85% 15%, rgba(160, 217, 180, 0.05) 0%, transparent 50%);
+    opacity: 0.6;
+}
+
+/* Кастомный курсор */
+.custom-cursor {
+    position: fixed;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--primary);
+    background: rgba(255, 255, 255, 0.95);
+    pointer-events: none;
+    z-index: 9999;
+    transition: 
+        transform 0.2s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        width 0.3s ease,
+        height 0.3s ease;
+    mix-blend-mode: normal;
+    transform: translate(-50%, -50%);
+    backdrop-filter: none;
+}
+
+.custom-cursor.hovered {
+    transform: translate(-50%, -50%) scale(1.8);
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.custom-cursor.clicked {
+    transform: translate(-50%, -50%) scale(1.2);
+    background: var(--accent-light);
+}
+
+/* Основное содержимое */
+.main-content {
+    position: relative;
+    z-index: 1;
+}

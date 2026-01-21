@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | Цифровой художник & 3D дизайнер</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS файлы -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/filters.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/grid.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+</head>
+<body>
+    <!-- Кастомный курсор -->
+    <div class="custom-cursor"></div>
+
+<!-- Header & Hero -->
+<header class="hero-section">
+    <div class="hero-background"></div>
+    <div class="floating-shapes"></div>
+    
+    <div class="container">
+        <div class="hero-grid">
+            <!-- Левая часть с текстом -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-palette"></i>
+                    <span>Цифровой художник & 3D дизайнер</span>
+                </div>
+                
+                <h1 class="hero-title">Привет!  <br>Меня зовут <span class="highlight">Ангелина</span> <br>и&nbsp;я художник</h1>
+                
+                <p class="hero-subtitle">
+                    С детсва увлекаюсь рисованием, это источник моей радости и вдохновения. 
+                    <br>Специализируюсь на создании:<br>
+
+                    Уникальных 2D-иллюстраций и артов на заказ<br>
+                    
+                    Выразительных 3D-персонажей и окружений<br>
+                    
+                    Запоминающихся визуальных концепций, которые рассказывают историю<br>
+                    
+                    Помогаю проектам обрести визуальный голос и эмоциональную связь с аудиторией.
+                    
+                    
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Завершенных проектов</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Лет опыта</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Счастливых клиента</span>
+                    </div>
+                </div>
+                
+                <!-- Кнопки для CTA (опционально) -->
+                <div class="hero-cta">
+                    <a href="#portfolio-grid" class="cta-btn primary-btn">
+                        <i class="fas fa-eye"></i> Смотреть работы
+                    </a>
+                    <a href="#contact" class="cta-btn secondary-btn">
+                        <i class="fas fa-paper-plane"></i> Связаться
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Правая часть с фотографией -->
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="assets/profile-photo.jpg" alt="Цифровой художник и 3D дизайнер" class="profile-photo">
+                    <!-- Декоративные элементы вокруг фото -->
+                    <div class="photo-decoration">
+                        <div class="decoration-circle circle-1"></div>
+                        <div class="decoration-circle circle-2"></div>
+                        <div class="decoration-dots"></div>
+                    </div>
+                    <!-- Подпись к фото -->
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Filters Section -->
+        <section class="filters-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Галерея работ</h2>
+                    <div class="section-subtitle">Отфильтруйте проекты по технологии и сложности</div>
+                </div>
+                
+                <div class="filters-container">
+                    <div class="filter-groups">
+                        <div class="filter-group">
+                            <h3><i class="fas fa-code"></i> Технологии & Инструменты</h3>
+                            <div class="filter-options" id="technology-filters"></div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h3><i class="fas fa-layer-group"></i> Сложность & Масштаб</h3>
+                            <div class="filter-options" id="complexity-filters"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <div class="filter-info">
+                            <span id="filter-status">Все фильтры сброшены</span>
+                        </div>
+                        <button class="reset-btn" id="reset-filters">
+                            <i class="fas fa-redo-alt"></i> Сбросить фильтры
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio-section">
+            <div class="container">
+                <div class="portfolio-header">
+                    <div class="portfolio-stats">
+                        <div class="projects-count">
+                            Показано: <span class="count-highlight" id="visible-count">0</span> из 
+                            <span class="count-highlight" id="total-count">0</span> проектов
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-sort">
+                        <select class="sort-select" id="sort-projects">
+                            <option value="default">По умолчанию</option>
+                            <option value="complexity">По сложности</option>
+                            <option value="name">По названию</option>
+                            <option value="year">По году создания</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="portfolio-grid" id="portfolio-grid"></div>
+                
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Проекты не найдены</h3>
+                    <p>Попробуйте изменить параметры фильтрации или сбросить фильтры для отображения всех работ.</p>
+                    <button class="reset-btn" id="reset-from-empty">
+                        <i class="fas fa-redo-alt"></i> Сбросить фильтры
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Портфолио</h3>
+                    <p>
+                        Интерактивная галерея цифрового искусства, 3D-моделирования и дизайна. 
+                        Все работы созданы с использованием современных технологий и инструментов.
+                    </p>
+                </div>
+                
+                <div class="footer-storage">
+                    <div class="storage-header">
+                        <i class="fas fa-database"></i>
+                        <h4>Состояние фильтров</h4>
+                    </div>
+                    <p>Ваши предпочтения фильтрации автоматически сохраняются в LocalStorage браузера.</p>
+                    <div class="storage-actions">
+                        <button class="storage-btn clear-btn" id="clear-storage">
+                            <i class="fas fa-trash-alt"></i> Очистить хранилище
+                        </button>
+                        <button class="storage-btn export-btn" id="export-filters">
+                            <i class="fas fa-download"></i> Экспорт настроек
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>Портфолио &copy; 2026 | Цифровой художник, 3D-дизайнер, визуализатор</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript файлы -->
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

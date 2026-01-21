@@ -1,0 +1,135 @@
+/* ===== FOOTER ===== */
+
+.site-footer {
+    background: var(--darker);
+    padding: var(--space-2xl) 0 var(--space);
+    margin-top: var(--space-2xl);
+    border-top: 1px solid var(--light-gray);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-xl);
+}
+
+@media (max-width: 992px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+}
+
+.footer-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: var(--space);
+    color: var(--light);
+    font-weight: 350;
+}
+
+.footer-info p {
+    color: var(--gray);
+    max-width: 400px;
+    line-height: 1.7;
+    font-weight: 300;
+    font-size: 0.95rem;
+}
+
+.footer-storage {
+    background: white;
+    border: 1px solid var(--light-gray);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.storage-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.storage-header i {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.storage-header h4 {
+    font-size: 1.1rem;
+    color: var(--light);
+    font-weight: 400;
+}
+
+.footer-storage p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: var(--space);
+    font-weight: 300;
+}
+
+.storage-actions {
+    display: flex;
+    gap: var(--space);
+}
+
+@media (max-width: 480px) {
+    .storage-actions {
+        flex-direction: column;
+    }
+}
+
+.storage-btn {
+    padding: var(--space-sm) var(--space);
+    border-radius: var(--radius);
+    border: none;
+    font-weight: 400;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.storage-btn i {
+    font-size: 0.9rem;
+}
+
+.clear-btn {
+    background: white;
+    color: var(--gray);
+    border: 1.5px solid var(--light-gray);
+}
+
+.clear-btn:hover {
+    background: var(--darker);
+    color: var(--light);
+    border-color: var(--gray);
+    transform: translateY(-2px);
+}
+
+.export-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.export-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(212, 165, 226, 0.25);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: var(--space);
+    border-top: 1px solid var(--light-gray);
+    color: var(--gray);
+    font-size: 0.85rem;
+    font-weight: 300;
+}
